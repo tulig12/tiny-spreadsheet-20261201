@@ -57,11 +57,11 @@ const a=ev(n[2]),b=ev(n[3]),o=n[1];
 if(o==='&')return S(a)+S(b);
 if('=<>'.includes(o[0])){
 const c=K(a,b);
-return o==='='?c===0:o==='<>'?c!==0:o==='<'?c<0:o==='>'?c>0:o==='<='?c<=0:c>=0;
+return{'=':c===0,'<>':c!==0,'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0}[o];
 }
 const x=N(a),y=N(b);
 if(o==='/')return y===0?Th(DE):Fi(x/y);
-if(o==='^'){if(x===0&&y===0)throw NE;if(x===0&&y<0)throw DE;const p=Math.pow(x,y);return p!==p?Th(NE):Fi(p);}
+if(o==='^'){if(x===0&&y<=0)throw y===0?NE:DE;const p=Math.pow(x,y);return p!==p?Th(NE):Fi(p);}
 return Fi(o==='+'?x+y:o==='-'?x-y:x*y);
 }
 const Q=n=>n[0]===1?n[1]:null;
